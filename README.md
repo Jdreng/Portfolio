@@ -2,5 +2,5 @@
 
 ![Flexbox](images/Flexbox.jpg)
 ![Spaghetti](images/Spaghetti.jpg)
-![jd](images/jd.jpg)
-![web](images/web.jpg)
+![Profile Picture](images/jd.jpg)
+![Personal Portfolio](images/web.jpg)
