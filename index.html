@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A personal portfolio showcasing my education,skills and projects.">
+
+    <title>My Personal Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f1eee2;
+            color: #16201a;
+        }
+
+        header {
+            background-color: #1c4d35;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #1c4d35;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+        }
+
+        .logo {
+            color: #000000;
+            font-size: 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #6b8f71;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links:hover {
+            color: #f1eee2;
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 10%;
+            gap: 50px;
+            background-color: #f1eee2;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .welcome {
+            color: #b8642a;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #071612
+        }
+
+        .hero h1 span {
+            color: #1c4d35;
+        }
+
+        .hero h2 {
+            font-size: 22px;
+            color: #6b8f71;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #55635a;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #b8642a;
+            color: #f1eee2;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #d17632;
+        }
+
+        .profile-image img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #6b8f71;
+        }
+
+        .section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            font-size: 35px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1c4d35;
+        }
+        .about-content {
+            max-width: 850px;
+            margin: auto; 
+            color: #55635a;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        .projects-section {
+            background-color: #0b1f18;
+        }
+
+        .projects-section .section-title {
+            color: #f1eee2;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #e3dfd0;
+            margin-bottom: 35px;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: #f1eee2;
+            border: 1px solid #95a18c;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: #b8642a;
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            color: #1c4d35;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: #55635a;
+            font-size: 20px;
+        }
+
+        .project-info a {
+            color: #b8642a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .project-info a:hover {
+            color: #d17632;
+            text-decoration: underline;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .skill-box {
+            background-color: #e3dfd0;
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid #95a18c;
+            border-bottom: 4px solid #6b8f71;
+        }
+
+        .skill-box h3 {
+            color: #1c4d35;
+            margin-bottom: 20px;
+        }
+
+        .skill-box ul {
+            list-style: none;
+        }
+
+        .skill-box li {
+            padding: 8px 0;
+            color: #55635a;
+            border-bottom: 1px solid #95a18c;
+        }
+
+        .contact-section {
+            text-align: center;
+            background-color: #1c4d35;
+        }
+
+        .contact-section p {
+            margin: 12px 0;
+            color: #f1eee2;
+        }
+
+        .contact-section a {
+            color: #e3dfd0;
+            text-decoration: none;
+        }
+
+        .contact-section a:hover {
+            color: #d17632;
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #0b1f18;
+            text-align: center;
+            padding: 25px;
+            color: #e3dfd0;
+            font-size: 14px;
+            border-top: 1px solid #1c4d35;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .projects-container,
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero h2 {
+                font-size: 18px;
+            }
+
+            .profile-image img {
+                width: 210px;
+                height: 210px;
+            }
+
+            .projects-container,
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 60px 7%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Justin Dreng</h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact </a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <p class="welcome">Welcome to My Portfolio</p>
+
+            <h1>Hello, I'm <span>Justin Dreng</span></h1>
+
+            <h2>Student | Technology Enthusiast | Aspiring Developer</h2>
+
+            <p> I am a motivated student whos is passionate about technology, 
+                creativity, and continuous learning. I enjoy developing new skills, solving problems,
+                and creating meaningful projects that can change the world.
+            </p>
+
+            <a href="#projects" class="btn"> View My Projects</a>
+
+        </div>
+
+        <div class="profile-image">
+            <img src="image/jd.jpg"
+                alt="Profile picture of Your Name">
+        </div>
+        
+    </section>
+
+    <section id="about" class="section">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+
+            <p>
+                My name is Justin, and I am currently studying 
+                Computer Science at Irvine Valley College. 
+                My academic goal is to transfer to a four-year 
+                university, where I plan to earn a bachelor's 
+                degree in Computer Science.
+            </p>
+
+            <p>
+                Throughout my education, I have developed skills
+                in communication, teamwork, critical thinking, and
+                problem-solving. I enjoy working on projects that
+                allow me to apply what I have learned in practical
+                situations.
+            </p>
+
+            <p>
+                Outside of academics, I enjoy working out and 
+                exploring new technology, that I can apply to
+                my personal projects. My career goal is to become 
+                a successful software engineer.
+            </p>
+
+        </div>
+
+    </section>
+
+    
+    <section id="projects" class="section projects-section">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <p class="section-description">
+            Here are some projects that I have worked on and
+            contributed to.
+        </p>
+
+        
+        <div class="projects-container">
+
+            <!--index.hmtl file-->
+            <div class="project-card">
+
+                <img src="image/web.jpg"
+                    alt="Personal Portfolio website screenshot">
+
+                <div class="project-info">
+
+                    <h3>Personal Portfolio Website</h3>
+
+                    <p>
+                        A personal website created using HTML and CSS
+                        to showcase my background, skills, and projects.
+                    </p>
+
+                    <a href="https://jdreng.github.io/first-webpage/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+           
+            <div class="project-card">
+
+                <!--week 2 assignment-->
+                <img src="image/Spaghetti.jpg"
+                    alt="Spaghetti Recipe Website Screenshot">
+
+                <div class="project-info">
+
+                    <h3>Web Design Project</h3>
+
+                    <p>
+                        A simple website design project focused on
+                        creating the main functions of the website
+                        and listing information.
+                    </p>
+
+                    <a href="https://jdreng.github.io/recipe/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+            <!-- Week 4 assignment-->
+            <div class="project-card">
+
+                <img src="image/Flexbox.jpg"
+                    alt="Academic project screenshot">
+
+                <div class="project-info">
+
+                    <h3>Academic Projects</h3>
+
+                    <p>
+                        School project demonstrating my ability
+                        to use Flexbox to create a webpage with
+                        multiple images and text boxes.
+                    </p>
+
+                    <a href="https://jdreng.github.io/Flexbox/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        View Project
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="skills" class="section">
+
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-box">
+
+                <h3>Technical Skills</h3>
+
+                <ul>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>PYTHON</li>
+                    <li>JAVA</li>
+                    <li>Microsoft Office</li>
+                </ul>
+            </div>
+
+            <div class="skill-box">
+
+                <h3>Soft Skills</h3>
+
+                <ul>
+                    <li>-Teamwork</li>
+                    <li>-Problem-Solving</li>
+                    <li>-Critical Thinking</li>
+                    <li>-Time Management</li>
+                    <li>-Communication</li>
+                </ul>
+                
+            </div>
+
+            <div class="skill-box">
+
+                <h3>Professional Values</h3>
+
+                <ul>
+                    <li>Creativity</li>
+                    <li>Adaptability</li>
+                    <li>Attention to Detail</li>
+                    <li>Continuous Learning</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="contact" class="section conatact-section">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <p>
+            Thank you for visiting my portfolio!
+            Feel free to connect with me.
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:your.drengjustin@gmail.com">
+                drengjustin@gmail.com
+            </a>
+        </p>
+
+        <p>
+            GitHub:
+            <a href="https://github.com/jdreng"
+                target="_blank"
+                rel="noopener noreferrer">
+                My GitHub Profile
+            </a>
+        </p>
+
+    </section>
+
+    <footer>
+
+        <p>
+            &copy; 2026 Justin Dreng. All Rights Reserved.
+        </p>
+
+        <p>
+            Desigend and developed by Justin Dreng.
+        </p>
+        
+    </footer>
+
+</body>
+</html>
