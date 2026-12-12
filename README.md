@@ -1,6 +1,6 @@
 # Portfolio
 
-![Flexbox alt](assets/Flexbox.jpg)
-![Spaghetti alt](assets/Spaghetti.jpg)
-![jd alt](assets/jd.jpg)
-![web alt](assets/web.jpg)
+![Flexbox](images/Flexbox.jpg)
+![Spaghetti](images/Spaghetti.jpg)
+![jd](images/jd.jpg)
+![web](images/web.jpg)
